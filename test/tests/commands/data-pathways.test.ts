@@ -38,6 +38,7 @@ import {
   DataPathwaySlotHeartbeatCommand,
   DataPathwaySlotListCommand,
   DataPathwaySlotRegisterCommand,
+  DataPathwayUpdateMetadataCommand,
   DataPathwayUpsertByNameCommand,
   FlowcoreClient,
 } from "../../../src/mod.ts"
@@ -162,6 +163,15 @@ describe("DataPathways", () => {
     base.get("/api/v1/pathways").matchSearchParams({ tenant: "t1", limit: "10" }).respondWith(200, response)
 
     const result = await bearerClient.execute(new DataPathwayListCommand({ tenant: "t1", limit: 10 }))
+    assertEquals(result, response)
+  })
+
+  it("patches only the supplied display fields, including explicit clears", async () => {
+    const id = crypto.randomUUID()
+    const response = { pathwayId: id, status: "updated" }
+    base.patch(`/api/v1/pathways/${id}/metadata`).matchBody({ description: null }).respondWith(200, response)
+
+    const result = await bearerClient.execute(new DataPathwayUpdateMetadataCommand({ id, description: null }))
     assertEquals(result, response)
   })
 
