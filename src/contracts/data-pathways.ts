@@ -167,6 +167,7 @@ export const DataPathwaySchema: TObject<{
   id: TString
   tenant: TString
   name: TOptional<TNullableString>
+  description: TOptional<TNullableString>
   dataCore: TString
   sizeClass: TSizeClass
   type: TPathwayType
@@ -184,6 +185,7 @@ export const DataPathwaySchema: TObject<{
   id: Type.String(),
   tenant: Type.String(),
   name: Type.Optional(Type.Union([Type.String(), Type.Null()])),
+  description: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   dataCore: Type.String(),
   sizeClass: SizeClassEnum,
   type: PathwayTypeSchema,
