@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.1](https://github.com/flowcore-io/flowcore-sdk/compare/v6.2.0...v6.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* preserve and expose pathway display metadata ([#268](https://github.com/flowcore-io/flowcore-sdk/issues/268)) ([cc60c3d](https://github.com/flowcore-io/flowcore-sdk/commit/cc60c3d5ce7fee601a6312d738cb5f5a7f86f82a))
+
 ## [6.2.0](https://github.com/flowcore-io/flowcore-sdk/compare/v6.1.1...v6.2.0) (2026-11-05)
 
 
