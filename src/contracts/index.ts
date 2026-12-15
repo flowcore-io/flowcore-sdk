@@ -59,5 +59,7 @@ export type {
   DataPathwaySlotMutationResponse,
   PathwayConfig,
   PumpConfig,
+  ReadLagMs,
   VirtualConfig,
 } from "./data-pathways.ts"
+export { ReadLagMsSchema } from "./data-pathways.ts"
