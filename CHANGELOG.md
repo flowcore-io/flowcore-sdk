@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.0](https://github.com/flowcore-io/flowcore-sdk/compare/v6.2.1...v6.3.0) (2026-12-15)
+
+
+### Features
+
+* support per-source read lag in pathway contracts ([#270](https://github.com/flowcore-io/flowcore-sdk/issues/270)) ([4921b3d](https://github.com/flowcore-io/flowcore-sdk/commit/4921b3d210b9862425969395b15407e45d204dff))
+
 ## [6.2.1](https://github.com/flowcore-io/flowcore-sdk/compare/v6.2.0...v6.2.1) (2026-12-14)
 
 
