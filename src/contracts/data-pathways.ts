@@ -26,6 +26,20 @@ type TNullableString = TUnion<[TString, TNull]>
 
 // ── Config building blocks ──
 
+type TReadLagMs = TUnion<[TLiteral<"auto">, TObject<{ mode: TLiteral<"auto">; maxMs: TInteger }>, TInteger]>
+/** Live: 0/omitted. Automatic defaults to a 1,000 ms maximum. Custom: whole ms.
+ * Read lag mitigates late visibility; it does not guarantee completeness.
+ */
+export const ReadLagMsSchema: TReadLagMs = Type.Union([
+  Type.Literal("auto"),
+  Type.Object(
+    { mode: Type.Literal("auto"), maxMs: Type.Integer({ minimum: 1, maximum: 3_600_000 }) },
+    { additionalProperties: false },
+  ),
+  Type.Integer({ minimum: 0, maximum: 3_600_000 }),
+])
+export type ReadLagMs = Static<typeof ReadLagMsSchema>
+
 type TEndpointConfig = TObject<{
   url: TString
   authHeaders: TOptional<TStringRecord>
@@ -71,6 +85,7 @@ type TSourceConfig = TObject<{
   endpoints: TArray<TEndpointConfig>
   batchSize: TOptional<TInteger>
   maxInFlight: TOptional<TInteger>
+  readLagMs: TOptional<TReadLagMs>
   backoff: TBackoffConfig
   timeouts: TTimeoutConfig
 }>
@@ -82,6 +97,7 @@ const SourceConfigSchema: TSourceConfig = Type.Object({
   endpoints: Type.Array(EndpointConfigSchema),
   batchSize: Type.Optional(Type.Integer()),
   maxInFlight: Type.Optional(Type.Integer()),
+  readLagMs: Type.Optional(ReadLagMsSchema),
   backoff: BackoffConfigSchema,
   timeouts: TimeoutConfigSchema,
 })

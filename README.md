@@ -31,6 +31,34 @@ yarn add @flowcore/sdk
 
 ## Getting Started
 
+### Managed pathway source read lag
+
+`PathwayConfig.sources[]` and rendered `PumpConfig.sources[]` accept optional
+`readLagMs?: "auto" | { mode: "auto", maxMs: number } | number`. Omitted or `0` is Live on new sources.
+Automatic (`"auto"`) defaults to a 1,000 ms maximum. Use `{ mode: "auto", maxMs: 250 }` to change it.
+Exactly these two keys are required. The maximum must be a whole number from 1 through 3,600,000 ms.
+An ID already 200 ms old leaves 50 ms before the reread with a 250 ms maximum.
+Custom values are whole milliseconds from 1 through 3,600,000.
+Read lag mitigates late visibility and does not guarantee completeness.
+
+```typescript
+const config: PathwayConfig = {
+  sources: [{
+    id: existingSourceId,
+    flowType: "orders.0",
+    eventTypes: ["created.0"],
+    endpoints: [{ url: transformerUrl }],
+    readLagMs: "auto",
+  }],
+}
+```
+
+Create and update through the existing pathway commands. Preserve source IDs and the full source settings when
+updating; use explicit `readLagMs: 0` to disable an existing lag. Omission on an existing source preserves its setting.
+Fetch/list and worker assignment contracts return the same field, including explicit zero.
+Virtual pumps configure read lag through `@flowcore/pathways`.
+Workers must run a supporting data-pump release before control-plane acceptance and UI/MCP exposure.
+
 ### Client Configuration
 
 The FlowcoreClient can be initialized in several ways:
